@@ -434,11 +434,13 @@ ai:
   #   - ollama/llama3 (local Ollama)
   # Full list: https://docs.litellm.ai/docs/providers
 
-  model: "deepseek/deepseek-v4-flash"
+  # Local Magpie gateway (OpenAI-compatible; loopback only, not reachable from GitHub Actions)
+  # Magpie model ID is group/deepseek-v4.1-flash; prefix it with openai/ for LiteLLM's OpenAI-compatible format
+  model: "openai/group/deepseek-v4.1-flash"
 
-  api_key: ""                       # API Key (prefer using the AI_API_KEY environment variable)
+  api_key: "magpie-local"           # Local Magpie needs no auth; this placeholder satisfies config validation (AI_API_KEY env still overrides)
 
-  api_base: ""                      # Custom API URL (optional; leave empty in most cases)
+  api_base: "http://127.0.0.1:3425/v1"  # Local Magpie gateway
                                     #
                                     # ❓ When do you need this?
                                     #    When your AI provider is not in the supported list above.
