@@ -56,7 +56,7 @@ describe('preview-engine: live config reactivity & Desktop HTML rendering', () =
     const wideLight = buildTrendRadarPreview(files, { lang: 'zh', wideMode: true, darkMode: false })
     assert.ok(wideLight.html.includes('<body class="wide-mode" data-preview-wide="1" data-preview-dark="0">'))
     assert.ok(wideLight.html.includes('TrendRadar'))
-    assert.ok(wideLight.summary.hotlistCount >= 10, `Expected rich default hotlist, got ${wideLight.summary.hotlistCount}`)
+    assert.ok(wideLight.summary.hotlistCount >= 3, `Expected one sample per default platform, got ${wideLight.summary.hotlistCount}`)
     assert.ok(wideLight.summary.rssCount >= 3, `Expected rich default RSS with max_age_days=1, got ${wideLight.summary.rssCount}`)
     assert.equal(wideLight.html.includes('申奥 最新动态与行业深度解读'), false, 'Default stock template should not flood with synthetic filler tabs')
 
@@ -166,7 +166,7 @@ describe('preview-engine: live config reactivity & Desktop HTML rendering', () =
       { path: ['ai_analysis', 'include_rss'], value: true },
       { path: ['display', 'regions', 'ai_analysis'], value: true },
       { path: ['display', 'regions', 'standalone'], value: true },
-      { path: ['display', 'standalone', 'platforms'], value: ['zhihu'] },
+      { path: ['display', 'standalone', 'platforms'], value: ['hackernews'] },
       { path: ['ai_translation', 'enabled'], value: true },
       { path: ['ai_translation', 'language'], value: 'English' },
       { path: ['ai_translation', 'scope', 'hotlist'], value: true },
@@ -181,7 +181,7 @@ describe('preview-engine: live config reactivity & Desktop HTML rendering', () =
     assert.ok(res.summary.standaloneCount > 0)
     assert.ok(res.html.includes('id="region-ai_analysis"'))
     assert.ok(res.html.includes('id="region-standalone"'))
-    assert.ok(res.html.includes('DeepSeek unveils next-gen open-source LLM'))
+    assert.ok(res.html.includes('Hacker News Trending: Latest updates in AI applications and open-source'))
   })
 
   it('safely escapes HTML/XSS payloads in custom keyword groups and search queries', () => {

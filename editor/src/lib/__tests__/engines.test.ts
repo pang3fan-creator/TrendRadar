@@ -44,20 +44,33 @@ test('YAML AST updates preserve comments and platform expected_domain fields', (
   assert.ok(updated.includes('TrendRadar 配置文件'))
   assert.ok(updated.includes('可视化配置编辑器地址'))
   // expected_domain must never be stripped
-  assert.ok(updated.includes('expected_domain: "zhihu.com"'))
-  assert.ok(updated.includes('expected_domain: "baidu.com"'))
+  assert.ok(updated.includes('expected_domain: "github.com"'))
+  assert.ok(updated.includes('expected_domain: "news.ycombinator.com"'))
 
   const parsed = parseYamlSafe<Record<string, any>>(updated)
   assert.equal(parsed.error, null)
   assert.equal(parsed.data?.schedule?.enabled, true)
-  assert.equal(parsed.data?.platforms?.sources?.[0]?.expected_domain, 'toutiao.com')
+  assert.equal(parsed.data?.platforms?.sources?.[0]?.expected_domain, 'news.ycombinator.com')
 })
 
 test('Frequency words parser preserves mixed groups and mirrors Python matching semantics', () => {
-  const files = loadRepoConfigFiles()
-  const doc = parseFrequencyWords(files['frequency_words.txt'])
+  // Use an inline fixture: the fork's default keyword file is intentionally empty
+  // (show everything) while users are still discovering overseas topics.
+  const doc = parseFrequencyWords([
+    '[GLOBAL_FILTER]',
+    '震惊',
+    '',
+    '[WORD_GROUPS]',
+    '',
+    '[华为]',
+    '华为',
+    '鸿蒙',
+    '',
+    '[DeepSeek]',
+    'DeepSeek',
+  ].join('\n'))
   assert.ok(doc.globalFilters.length >= 1)
-  assert.ok(doc.groups.length > 10)
+  assert.equal(doc.groups.length, 2)
 
   // Round-trip serialization preserves groups without splitting mixed alias+normal groups
   const serialized = serializeFrequencyWords(doc)
@@ -157,7 +170,7 @@ test('Validator detects high-risk cross-field traps and exporter sanitizes secre
 
   const cleanYaml = sanitizeConfigYaml(mutated)
   assert.ok(!cleanYaml.includes('sk-test-secret-123456'))
-  assert.ok(cleanYaml.includes('expected_domain: "zhihu.com"'))
+  assert.ok(cleanYaml.includes('expected_domain: "github.com"'))
 })
 
 test('Config snapshots capture all 7 files, compute accurate summary, and import cleanly', () => {
@@ -190,7 +203,7 @@ test('frequency and search parsers preserve full official tutorial header commen
   assert.ok(freq.headerComments.includes('# ───'))
   const freqOut = serializeFrequencyWords(freq)
   assert.ok(freqOut.includes('# ───'))
-  assert.ok(freqOut.length > 2000)
+  assert.ok(freqOut.length > 500)
 
   const search = parseSearchQueries(files['search_queries.txt'])
   assert.ok(search.headerComments.includes('# ───'))

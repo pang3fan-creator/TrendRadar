@@ -67,39 +67,16 @@ platforms:
   api_url: ""                           # Hot-list data API URL (leave empty to use the default)
                                         # If you self-host newsnow, enter your address, e.g. https://your-domain.com/api/s
   sources:
-    - id: "toutiao"
-      name: "Toutiao"
-      expected_domain: "toutiao.com"
-    - id: "baidu"
-      name: "Baidu Hot"
-      expected_domain: "baidu.com"
-    - id: "wallstreetcn-hot"
-      name: "WallStreetCN"
-      expected_domain: "wallstreetcn.com"
-    - id: "thepaper"
-      name: "The Paper"
-      expected_domain: "thepaper.cn"
-    - id: "bilibili-hot-search"
-      name: "Bilibili Hot"
-      expected_domain: "bilibili.com"
-    - id: "cls-hot"
-      name: "CLS Hot"
-      expected_domain: "cls.cn"
-    - id: "ifeng"
-      name: "iFeng"
-      expected_domain: "ifeng.com"
-    - id: "tieba"
-      name: "Tieba"
-      expected_domain: "baidu.com"
-    - id: "weibo"
-      name: "Weibo"
-      expected_domain: "weibo.com"
-    - id: "douyin"
-      name: "Douyin"
-      expected_domain: "douyin.com"
-    - id: "zhihu"
-      name: "Zhihu"
-      expected_domain: "zhihu.com"
+    # Overseas tech, indie-hacking and product-launch hot lists (newsnow platform IDs)
+    - id: "hackernews"
+      name: "Hacker News"
+      expected_domain: "news.ycombinator.com"
+    - id: "github-trending-today"
+      name: "GitHub Trending"
+      expected_domain: "github.com"
+    - id: "producthunt"
+      name: "Product Hunt"
+      expected_domain: "producthunt.com"
 
 
 
@@ -128,19 +105,70 @@ rss:
   # - Positive integer: override the global setting, push only articles within this many days
   # - 0: disable freshness filtering for this feed, push all articles
   feeds:
-    - id: "hacker-news"
-      name: "Hacker News"
-      url: "https://hnrss.org/frontpage"
+    # ── Indie hacking, startups and demand signals ──
+    - id: "show-hn"
+      name: "Show HN"
+      url: "https://hnrss.org/show"
+      max_items: 20
 
-    - id: "ruanyifeng"
-      name: "Ruan Yi Feng's Blog"
-      url: "http://www.ruanyifeng.com/blog/atom.xml"
-      enabled: false                  # Disabled
-      # max_age_days: 3               # Example: push articles within 3 days (slower-updating blogs)
+    - id: "ask-hn"
+      name: "Ask HN"
+      url: "https://hnrss.org/ask"
+      enabled: true
+      max_items: 20
 
-    - id: "yahoo-finance"
-      name: "Yahoo Finance"
-      url: "https://finance.yahoo.com/news/rssindex"
+    - id: "betalist"
+      name: "BetaList"
+      url: "https://feeds.feedburner.com/BetaList"
+
+    - id: "lobsters"
+      name: "Lobsters"
+      url: "https://lobste.rs/rss"
+
+    - id: "simon-willison"
+      name: "Simon Willison's Weblog"
+      url: "https://simonwillison.net/atom/everything/"
+
+    - id: "google-trends-us"
+      name: "Google Trends (US)"
+      url: "https://trends.google.com/trending/rss?geo=US"
+
+    # ── Overseas tech and startup media ──
+    - id: "techcrunch"
+      name: "TechCrunch"
+      url: "https://techcrunch.com/feed/"
+
+    - id: "the-verge"
+      name: "The Verge"
+      url: "https://www.theverge.com/rss/index.xml"
+
+    - id: "techmeme"
+      name: "Techmeme"
+      url: "https://www.techmeme.com/feed.xml"
+
+    - id: "google-news-tech"
+      name: "Google News Technology"
+      url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en"
+      max_items: 20
+
+    # ── First-party AI updates ──
+    - id: "openai-news"
+      name: "OpenAI News"
+      url: "https://openai.com/news/rss.xml"
+      max_items: 30
+
+    - id: "google-ai"
+      name: "Google AI Blog"
+      url: "https://blog.google/technology/ai/rss/"
+
+    - id: "deepmind"
+      name: "Google DeepMind Blog"
+      url: "https://deepmind.google/blog/rss.xml"
+
+    - id: "huggingface"
+      name: "Hugging Face Blog"
+      url: "https://huggingface.co/blog/feed.xml"
+      max_items: 30
 
     # Custom feed example
     # - id: "custom-feed"
@@ -200,7 +228,7 @@ report:
                                       # current = current ranking, push currently-ranked matched news on schedule (persistent items reappear each time)
                                       # incremental = incremental monitoring, push only new content, zero duplication (no push if nothing new)
 
-  display_mode: "keyword"             # Grouping dimension
+  display_mode: "platform"            # Grouping dimension
                                       # keyword = group by keyword
                                       # platform = group by platform/source
 
@@ -289,8 +317,8 @@ display:
   # Standalone region: show specified platforms/RSS in full, not subject to keyword filtering
   # Push display is controlled by regions.standalone; AI analysis by ai_analysis.include_standalone
   standalone:
-    platforms: ["zhihu", "wallstreetcn-hot"]     # Hot-list platform IDs (e.g. ["zhihu", "weibo"])
-    rss_feeds: []                                # RSS feed IDs (e.g. ["hacker-news"])
+    platforms: []                                # Hot-list platform IDs (e.g. ["hackernews", "producthunt"])
+    rss_feeds: []                                # RSS feed IDs (e.g. ["show-hn"])
     max_items: 20                                # Max items per source (0=unlimited)
 
 
@@ -467,7 +495,7 @@ ai_analysis:
   max_news_for_analysis: 150        # Max number of news items for analysis (key to controlling token cost)
                                     # Hot lists take the quota first; RSS uses the remainder; standalone is not limited
 
-  include_rss: false                # Include RSS content in analysis (true=include, false=exclude)
+  include_rss: true                 # Include RSS content in analysis (true=include, false=exclude)
   include_web_search: true          # Include web search results & summaries in analysis (true=include, false=exclude)
   search_summary_max_chars: 300     # Max summary characters per web search result sent to AI
   include_standalone: true          # Include standalone-region data (true=include, false=exclude)
@@ -494,7 +522,7 @@ ai_translation:
 
   # Translation scope (regions turned off in display.regions are never translated even if enabled here)
   scope:
-    hotlist: false                  # Translate hot-list titles (true=translate, false=skip)
+    hotlist: true                   # Translate hot-list titles (true=translate, false=skip)
     rss: true                       # Translate RSS titles (true=translate, false=skip)
     web_search: false               # Translate web search titles & snippets (true=translate, false=skip)
     standalone: true                # Translate standalone-region titles (true=translate, false=skip)
