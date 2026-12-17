@@ -85,6 +85,11 @@ describe('preview-engine: live config reactivity & Desktop HTML rendering', () =
     }
 
     const files = getDefaultFiles('zh')
+    // This fork disables built-in AI analysis by default; enable it for this
+    // fixture so the authentic AI-block DOM is still exercised.
+    files['config.yaml'] = setYamlValues(files['config.yaml'], [
+      { path: ['ai_analysis', 'enabled'], value: true },
+    ])
     const res = buildTrendRadarPreview(files, { lang: 'zh', wideMode: true, darkMode: false })
     for (const marker of [
       'class="reading-progress"',

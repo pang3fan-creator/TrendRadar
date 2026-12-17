@@ -465,7 +465,7 @@ ai:
   temperature: 1.0                  # Sampling temperature (0.0-2.0)
                                     # Note: some models (e.g. gpt-5) may require exactly 1.0, or they error
 
-  max_tokens: 5000                  # Max generated tokens
+  max_tokens: 16000                 # Max generated tokens (reasoning counts too; 5000 truncated the JSON analysis)
                                     # Note: if the API rejects this param (HTTP 400), set to 0 to stop sending it
   # Advanced options
   num_retries: 1                    # Retry count on failure
@@ -484,7 +484,7 @@ ai:
 # 9. AI Analysis (model config is in the ai section above)
 # ===============================================================
 ai_analysis:
-  enabled: true                     # Enable AI analysis (true=on, false=off) — master switch
+  enabled: false                    # Disabled: the DSH daily scheduled session analyzes the report directly
                                     # Still the master switch once schedule is on: false=never analyze, true=controlled by schedule
 
   language: "English"               # Analysis report language (e.g. "English", "Chinese", "Korean")
